@@ -2,123 +2,125 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رسائل ليك ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هدية عيد ميلاد 🎁</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;padding:20px;
-display:flex;align-items:center;justify-content:center;
-font-family:Tahoma,Arial,sans-serif;
-background:linear-gradient(135deg,#ffe4ed,#f4e5ff,#fff1dc);
-color:#74465f
+body {
+  background: linear-gradient(135deg,#ffe0ec,#e7dcff);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  color: #663366;
 }
-.box{
-width:100%;max-width:480px;background:#ffffffed;
-padding:28px 20px;border-radius:25px;
-text-align:center;box-shadow:0 10px 35px #c77da533
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 450px;
+  margin: 30px auto;
+  box-shadow: 0 5px 20px #0001;
 }
-h1{color:#d65d93}
-input{
-width:100%;padding:14px;border-radius:12px;
-border:1px solid #e9bad2;margin:12px 0;font-size:16px
+button {
+  background: #e85d9e;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 17px;
 }
-button{
-border:0;border-radius:14px;padding:13px 18px;
-background:#d96d9c;color:white;font-size:16px;
-cursor:pointer;margin:6px
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  width: 85%;
+  margin: 10px;
 }
-.msg{
-display:block;width:100%;background:#f8e5f0;color:#874b6b
-}
-.card{
-background:#fff6fb;padding:20px;border-radius:18px;
-margin-top:18px;line-height:2;animation:fade .5s
-}
-.hidden{display:none}
-.heart{font-size:45px;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-@keyframes fade{
-from{opacity:0;transform:translateY(10px)}
-to{opacity:1;transform:translateY(0)}
+.hidden { display:none; }
+.message {
+  background:#fff0f7;
+  padding:15px;
+  margin:12px;
+  border-radius:15px;
+  cursor:pointer;
 }
 </style>
 </head>
 <body>
-<div class="box">
-<div class="heart">💌</div>
-<h1>رسائل ليك</h1>
-<p>في مفاجأة صغيرة مستنياك ❤️</p>
 
-<div id="login">
-<p>اكتب كلمة المرور عشان تفتح المفاجأة 🤭</p>
-<input id="pass" type="password" placeholder="كلمة المرور">
-<button onclick="check()">افتح المفاجأة 💗</button>
+<div class="box" id="quiz">
+<h1>🎂 هديه صغيرة 🎁</h1>
+<p>جاوبى على الاسءله يابشتاسيو بصراحه 😁🥹! 💗</p>
+
+<p>1- انا بالنسبالك اى يابشتاسيو 😁🌝</p>
+<input id="q1" placeholder="اكتب إجابتك">
+
+<p>2- جاهزه يامعلم ؟</p>
+<input id="q2" placeholder="اكتب إجابتك">
+
+<p>3- قوليلى كلمة حلوة 😄</p>
+<input id="q3" placeholder="اكتب إجابتك">
+
+<button onclick="unlock()">افتددوسى هنا ياسطا 🎁</button>
 <p id="error"></p>
 </div>
 
-<div id="gift" class="hidden">
-<p>اختار رسالة وافتحها 🌷</p>
-<div id="buttons"></div>
-<div id="content"></div>
+<div class="box hidden" id="gift">
+<h1>😁   happy birthday Yasmin 🥳🎂</h1>
+<p>وصلت للمفاجأة! 💗</p>
+
+<button onclick="toggleMusic()">🎵 تشغيل / إيقاف الأغنية</button>
+
+<div id="messages">
+<div class="message" onclick="show(this)">
+💌 دوسى هنا يابشتاسيو 😁
+<p class="hidden">أتمنى يومك يكون مليان فرحة وسعادة النهارده يومك ياأميره انتى أميرة اليوم ده واليوم ده احلو علشانك يارب تفضلى منورالنا حياتنا وتناكفى فى براحتك كل سنه وانتى إلى الله اقرب يابشتاسيو ! 💗</p>
+</div>
+
+<div class="message" onclick="show(this)">
+🎁 رسالة تانية
+<p class="hidden">كل سنة وأنت بخير وكل سنه وانت أطيب واجمل قلب فى الدنيا وتفضلى منوره الدنيا ، وتفضل أيامك جميلة! ✨</p>
+</div>
+
+<div class="message" onclick="show(this)">
+🌷 رسالة أخيرة
+<p class="hidden">أتمنى  كل أمنياتك الجميلة تتحقق وتفضلى فى سعادة وهنا طول العمر ولو افترقنا تفتكرينى بالخير شكرا يابشتاسيو! 🎂</p>
 </div>
 </div>
+</div>
+
+<audio id="music" src="birthday.mp3" loop></audio>
 
 <script>
-const PASSWORD="1234";
-
-const messages=[
-{title:"رسالة أولى 🌷",text:"وجودك بيخلّي حاجات كتير ألطف، ودي مجرد بداية."},
-{title:"رسالة تانية 💗",text:"أتمنى يومك يكون مليان حاجات جميلة وضحكة من القلب."},
-{title:"رسالة تالتة ✨",text:"افتكر دايما إنك تستحق كل حاجة جميلة."},
-{title:"رسالة رابعة 🌸",text:"في تفاصيل بسيطة بتفضل في الذاكرة وبتخلّي الأيام أحلى."},
-{title:"رسالة خامسة 🎀",text:"أتمنى أحلامك كلها تلاقي طريقها للنور."},
-{title:"رسالة سادسة 🧸",text:"متنساش تهتم بنفسك وتاخد وقت ترتاح فيه."},
-{title:"رسالة سابعة 💌",text:"شكرا لكل لحظة جميلة ولكل ذكرى لطيفة."},
-{title:"رسالة تامنة 🌹",text:"أتمنى يومك يكون أحلى من اللي قبله."},
-{title:"رسالة تاسعة ⭐",text:"أتمنى المستقبل يحمل لك مفاجآت أجمل مما تتوقع."},
-{title:"الرسالة الأخيرة 🎉",text:"وصلت للنهاية! أتمنى المفاجأة دي تكون فرّحتك ❤️"}
-];
-
-function check(){
-if(document.getElementById("pass").value===PASSWORD){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("gift").classList.remove("hidden");
-create();
-}else{
-document.getElementById("error").textContent="كلمة المرور غلط، جرّب تاني ❤️";
-}
+function unlock() {
+  if (
+    document.getElementById("q1").value.trim() &&
+    document.getElementById("q2").value.trim() &&
+    document.getElementById("q3").value.trim()
+  ) {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("gift").classList.remove("hidden");
+  } else {
+    document.getElementById("error").textContent =
+      "جاوبى على الأسئلة كلها الأول يابشتاسيو 😊";
+  }
 }
 
-function create(){
-const area=document.getElementById("buttons");
-area.innerHTML="";
-messages.forEach((m,i)=>{
-const b=document.createElement("button");
-b.className="msg";
-b.textContent="🔒 "+m.title;
-b.onclick=()=>openMsg(i,b);
-area.appendChild(b);
-});
+function show(el) {
+  const p = el.querySelector("p");
+  p.classList.toggle("hidden");
 }
 
-function openMsg(i,b){
-const area=document.getElementById("content");
-area.innerHTML="";
-const c=document.createElement("div");
-c.className="card";
-const h=document.createElement("h3");
-h.textContent=messages[i].title;
-const p=document.createElement("p");
-p.textContent=messages[i].text;
-c.appendChild(h);
-c.appendChild(p);
-area.appendChild(c);
-b.textContent="💗 "+messages[i].title;
+function toggleMusic() {
+  const music = document.getElementById("music");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
 }
-document.getElementById("pass").addEventListener("keydown",e=>{
-if(e.key==="Enter")check();
-});
 </script>
+
 </body>
 </html>
