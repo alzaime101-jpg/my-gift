@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسائل ليك ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:20px;
+display:flex;align-items:center;justify-content:center;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(135deg,#ffe4ed,#f4e5ff,#fff1dc);
+color:#74465f
+}
+.box{
+width:100%;max-width:480px;background:#ffffffed;
+padding:28px 20px;border-radius:25px;
+text-align:center;box-shadow:0 10px 35px #c77da533
+}
+h1{color:#d65d93}
+input{
+width:100%;padding:14px;border-radius:12px;
+border:1px solid #e9bad2;margin:12px 0;font-size:16px
+}
+button{
+border:0;border-radius:14px;padding:13px 18px;
+background:#d96d9c;color:white;font-size:16px;
+cursor:pointer;margin:6px
+}
+.msg{
+display:block;width:100%;background:#f8e5f0;color:#874b6b
+}
+.card{
+background:#fff6fb;padding:20px;border-radius:18px;
+margin-top:18px;line-height:2;animation:fade .5s
+}
+.hidden{display:none}
+.heart{font-size:45px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="heart">💌</div>
+<h1>رسائل ليك</h1>
+<p>في مفاجأة صغيرة مستنياك ❤️</p>
+
+<div id="login">
+<p>اكتب كلمة المرور عشان تفتح المفاجأة 🤭</p>
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button onclick="check()">افتح المفاجأة 💗</button>
+<p id="error"></p>
+</div>
+
+<div id="gift" class="hidden">
+<p>اختار رسالة وافتحها 🌷</p>
+<div id="buttons"></div>
+<div id="content"></div>
+</div>
+</div>
+
+<script>
+const PASSWORD="1234";
+
+const messages=[
+{title:"رسالة أولى 🌷",text:"وجودك بيخلّي حاجات كتير ألطف، ودي مجرد بداية."},
+{title:"رسالة تانية 💗",text:"أتمنى يومك يكون مليان حاجات جميلة وضحكة من القلب."},
+{title:"رسالة تالتة ✨",text:"افتكر دايما إنك تستحق كل حاجة جميلة."},
+{title:"رسالة رابعة 🌸",text:"في تفاصيل بسيطة بتفضل في الذاكرة وبتخلّي الأيام أحلى."},
+{title:"رسالة خامسة 🎀",text:"أتمنى أحلامك كلها تلاقي طريقها للنور."},
+{title:"رسالة سادسة 🧸",text:"متنساش تهتم بنفسك وتاخد وقت ترتاح فيه."},
+{title:"رسالة سابعة 💌",text:"شكرا لكل لحظة جميلة ولكل ذكرى لطيفة."},
+{title:"رسالة تامنة 🌹",text:"أتمنى يومك يكون أحلى من اللي قبله."},
+{title:"رسالة تاسعة ⭐",text:"أتمنى المستقبل يحمل لك مفاجآت أجمل مما تتوقع."},
+{title:"الرسالة الأخيرة 🎉",text:"وصلت للنهاية! أتمنى المفاجأة دي تكون فرّحتك ❤️"}
+];
+
+function check(){
+if(document.getElementById("pass").value===PASSWORD){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("gift").classList.remove("hidden");
+create();
+}else{
+document.getElementById("error").textContent="كلمة المرور غلط، جرّب تاني ❤️";
+}
+}
+
+function create(){
+const area=document.getElementById("buttons");
+area.innerHTML="";
+messages.forEach((m,i)=>{
+const b=document.createElement("button");
+b.className="msg";
+b.textContent="🔒 "+m.title;
+b.onclick=()=>openMsg(i,b);
+area.appendChild(b);
+});
+}
+
+function openMsg(i,b){
+const area=document.getElementById("content");
+area.innerHTML="";
+const c=document.createElement("div");
+c.className="card";
+const h=document.createElement("h3");
+h.textContent=messages[i].title;
+const p=document.createElement("p");
+p.textContent=messages[i].text;
+c.appendChild(h);
+c.appendChild(p);
+area.appendChild(c);
+b.textContent="💗 "+messages[i].title;
+}
+document.getElementById("pass").addEventListener("keydown",e=>{
+if(e.key==="Enter")check();
+});
+</script>
+</body>
+</html>
