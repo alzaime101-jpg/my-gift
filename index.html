@@ -14,16 +14,16 @@ body{
  font-family:Tahoma,Arial,sans-serif;
  color:white;
  text-align:center;
- background:linear-gradient(135deg,#25002f,#85134f,#ff5795);
+ background:linear-gradient(135deg,#26002f,#83134f,#ff5795);
  background-size:300% 300%;
  animation:bg 10s ease infinite;
  overflow-x:hidden;
 }
 
 @keyframes bg{
- 0%{background-position:0% 50%}
+ 0%{background-position:0 50%}
  50%{background-position:100% 50%}
- 100%{background-position:0% 50%}
+ 100%{background-position:0 50%}
 }
 
 .container{
@@ -46,11 +46,11 @@ p{font-size:19px;line-height:2}
 .screen{display:none}
 .screen.active{
  display:block;
- animation:appear .55s ease;
+ animation:appear .6s ease;
 }
 
 @keyframes appear{
- from{opacity:0;transform:translateY(20px)}
+ from{opacity:0;transform:translateY(18px)}
  to{opacity:1;transform:translateY(0)}
 }
 
@@ -68,7 +68,7 @@ input{
 button{
  border:0;
  border-radius:18px;
- padding:14px 19px;
+ padding:14px 20px;
  margin:10px 4px;
  background:#ffb6d5;
  color:#60103b;
@@ -80,8 +80,14 @@ button{
 
 button:active{transform:scale(.95)}
 
+.start-btn{
+ background:linear-gradient(135deg,#ffe0ef,#ff8cbd);
+ font-size:19px;
+ padding:17px 22px;
+}
+
 .cake{
- font-size:70px;
+ font-size:75px;
  animation:candle 1s infinite alternate;
 }
 
@@ -97,7 +103,7 @@ button:active{transform:scale(.95)}
 
 @keyframes beat{
  0%,100%{transform:scale(1)}
- 50%{transform:scale(1.22)}
+ 50%{transform:scale(1.23)}
 }
 
 .card{
@@ -123,6 +129,11 @@ button:active{transform:scale(.95)}
  }
 }
 
+.song-note{
+ font-size:14px;
+ color:#ffe2ef;
+}
+
 </style>
 </head>
 
@@ -130,13 +141,17 @@ button:active{transform:scale(.95)}
 
 <div class="container">
 
-<!-- شاشة البداية -->
+<!-- البداية وتشغيل الأغنية -->
 <section class="screen active" id="start">
  <div class="cake">🎂🕯️</div>
  <h1>كل سنة وانتي طيبة يا بشتاسيو 💗</h1>
- <p>جاوبي على الأسئلة يا بشتاسيو بصراحة 😁🥹! 💗</p>
- <button onclick="go('q1')">دوسى هنا ياسطا 🎁</button>
-</section
+ <p>مستعدة للمفاجأة يا بشتاسيو؟ 😁🥹</p>
+ <p class="song-note">اضغطي على الزرار عشان تشغلي الأغنية وتبدأ المفاجأة 🎶</p>
+ <button class="start-btn" onclick="startGift()">
+  🎵 شغّلي الأغنية وابدئي المفاجأة 🎁
+ </button>
+ <p id="audioError" class="song-note"></p>
+</section>
 
 <!-- السؤال الأول -->
 <section class="screen" id="q1">
@@ -183,7 +198,7 @@ button:active{transform:scale(.95)}
    أتمنى يومك يكون مليان فرحة وسعادة،
    النهارده يومك يا أميرة، انتي أميرة اليوم ده
    واليوم ده أحلو علشانك.
-   يارب تفضلي منورالنا حياتنا وتناكفي في براحتك،
+   يارب تفضلي منورالنا حياتنا وتناكفي فيا براحتك،
    كل سنة وانتي إلى الله أقرب يا بشتاسيو! 💗
   </p>
  </div>
@@ -200,7 +215,7 @@ button:active{transform:scale(.95)}
    كل سنة وانتي بخير،
    وكل سنة وانتي أطيب وأجمل قلب في الدنيا،
    وتفضلي منورة الدنيا،
-   وتفضل أيامك جميلة! ✨وتفضلى تزعلى واصالحك فضيت نفسي علشان اعملك الهديه البسيطة والكريتيف دى يارب تكون عجبتك وانا كنت بهزر معاكى وجودك فى حياة اى حد افضل هديه شكرا ليكى يابشتاسيو 😁 🥹🌝
+   وتفضل أيامك جميلة! ✨انا بقالى يومين بعمل فيها يارب يطمر وحياة امك المفروض مافيهاش زعل شهر دى اول واحده يتعمللها فكره كريتيف كدا وبعدين انا أقدر استغنى عنك أو اقفل ياعبيطه كل سنه وانتى منوره حياتنا 🥹🌝
   </p>
  </div>
  <button onclick="go('msg3')">
@@ -231,14 +246,14 @@ button:active{transform:scale(.95)}
  <button onclick="sad()">وحشة 😒</button>
 </section>
 
-<!-- الرد الجميل -->
+<!-- النهاية السعيدة -->
 <section class="screen" id="happy">
  <div class="heart">💖</div>
  <h1>يااااه الحمد لله 😂💗</h1>
  <p>المهم إنها عجبتك يا بشتاسيو 🥹🎂</p>
 </section>
 
-<!-- الرد الغلس الأخير -->
+<!-- النهاية الغلسة -->
 <section class="screen" id="sad">
  <h1>طب أنا مقموص 😔😂</h1>
  <div class="heart">💔</div>
@@ -246,46 +261,63 @@ button:active{transform:scale(.95)}
 
 </div>
 
-<!-- الأغنية -->
-<audio id="song" loop preload="auto">
- <source src="birthday.mp3" type="audio/mpeg">
-</audio>
+<!-- ملف الأغنية -->
+<audio id="song" src="./birthday.mp3" preload="auto" loop></audio>
 
 <script>
+const song = document.getElementById('song');
+
 function go(id){
  document.querySelectorAll('.screen').forEach(function(screen){
   screen.classList.remove('active');
  });
- document.getElementById(id).classList.add('active');
 
- // تشغيل الأغنية بعد أول تفاعل
- if(id==='q1'){
-  const song=document.getElementById('song');
-  song.play().catch(function(){});
- }
+ document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
 
+// زر تشغيل الأغنية وبداية المفاجأة
+async function startGift(){
+ const errorMessage = document.getElementById('audioError');
+
+ try{
+  song.volume = 1;
+  await song.play();
+  errorMessage.textContent = '';
+  go('q1');
+ }catch(error){
+  errorMessage.textContent =
+   'الأغنية مش قادرة تشتغل. اتأكدي إن ملف birthday.mp3 موجود جنب index.html 🎵';
+ }
+}
+
+// التحقق من الإجابة والانتقال للسؤال التالي
 function answer(inputId,nextId){
- const input=document.getElementById(inputId);
+ const input = document.getElementById(inputId);
+
  if(!input.value.trim()){
   alert('جاوبي الأول يا بشتاسيو 😂💗');
   input.focus();
   return;
  }
+
  go(nextId);
 }
 
+// إجابة السؤال الثالث
 function thirdAnswer(){
- const input=document.getElementById('a3');
+ const input = document.getElementById('a3');
+
  if(!input.value.trim()){
   alert('قولي كلمة حلوة الأول 😂💗');
   input.focus();
   return;
  }
+
  go('tease');
 }
 
+// الاختيار الأخير
 function happy(){
  go('happy');
  makeHearts(35);
@@ -295,29 +327,44 @@ function sad(){
  go('sad');
 }
 
+// القلوب المتحركة
 function makeHearts(count){
  for(let i=0;i<count;i++){
   setTimeout(function(){
-   const h=document.createElement('div');
-   h.className='float-heart';
-   h.textContent=['💗','💕','💖','❤️','💘'][Math.floor(Math.random()*5)];
-   h.style.left=Math.random()*100+'vw';
-   h.style.fontSize=(20+Math.random()*30)+'px';
+   const h = document.createElement('div');
+   h.className = 'float-heart';
+   h.textContent = ['💗','💕','💖','❤️','💘'][
+    Math.floor(Math.random()*5)
+   ];
+   h.style.left = Math.random()*100+'vw';
+   h.style.fontSize = (20+Math.random()*30)+'px';
+
    document.body.appendChild(h);
-   setTimeout(function(){h.remove()},5000);
+
+   setTimeout(function(){
+    h.remove();
+   },5000);
+
   },i*130);
  }
 }
 
-// قلوب ونجوم خفيفة بالخلفية
+// مؤثرات خفيفة في الخلفية
 setInterval(function(){
- const h=document.createElement('div');
- h.className='float-heart';
- h.textContent=['💗','💕','✨'][Math.floor(Math.random()*3)];
- h.style.left=Math.random()*100+'vw';
- h.style.fontSize='20px';
+ const h = document.createElement('div');
+ h.className = 'float-heart';
+ h.textContent = ['💗','💕','✨'][
+  Math.floor(Math.random()*3)
+ ];
+ h.style.left = Math.random()*100+'vw';
+ h.style.fontSize = '20px';
+
  document.body.appendChild(h);
- setTimeout(function(){h.remove()},5000);
+
+ setTimeout(function(){
+  h.remove();
+ },5000);
+
 },1200);
 </script>
 
