@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مفاجأة بشتاسيو 🎁💗</title>
+<title>مفاجأة ياسمين 🎁💗</title>
 
 <style>
 *{box-sizing:border-box}
@@ -44,6 +44,7 @@ h1,h2{color:#ffe0ef}
 p{font-size:19px;line-height:2}
 
 .screen{display:none}
+
 .screen.active{
  display:block;
  animation:appear .6s ease;
@@ -52,17 +53,6 @@ p{font-size:19px;line-height:2}
 @keyframes appear{
  from{opacity:0;transform:translateY(18px)}
  to{opacity:1;transform:translateY(0)}
-}
-
-input{
- width:100%;
- padding:15px;
- border:0;
- border-radius:15px;
- margin:15px 0;
- text-align:center;
- font-size:17px;
- outline:none;
 }
 
 button{
@@ -134,6 +124,144 @@ button:active{transform:scale(.95)}
  color:#ffe2ef;
 }
 
+.typing{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.typing-cursor::after{
+ content:"|";
+ display:inline-block;
+ margin-right:3px;
+ color:#ffe0ef;
+ animation:blink .7s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:0}
+}
+
+/* شاشة عيد الميلاد */
+
+.birthday-title{
+ font-size:clamp(27px,8vw,39px);
+ font-weight:bold;
+ line-height:1.5;
+ background:linear-gradient(90deg,#fff,#ffb6d5,#fff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow{
+ from{filter:drop-shadow(0 0 3px #ff80b5)}
+ to{filter:drop-shadow(0 0 18px #fff)}
+}
+
+.countdown{
+ display:flex;
+ flex-direction:row;
+ justify-content:center;
+ gap:8px;
+ margin:25px 0;
+ direction:ltr;
+}
+
+.time-box{
+ background:rgba(255,255,255,.18);
+ border:1px solid #ffffff55;
+ border-radius:16px;
+ padding:12px 6px;
+ flex:1;
+ min-width:0;
+ box-shadow:0 0 15px #ffb6d533;
+}
+
+.time-box span{
+ display:block;
+ font-size:clamp(22px,6vw,32px);
+ font-weight:bold;
+ color:#ffe0ef;
+}
+
+.time-box small{
+ font-size:12px;
+ color:white;
+}
+
+.birthday-message{
+ padding:16px;
+ border-radius:20px;
+ background:#ffffff1c;
+ border:1px solid #ffffff55;
+ margin:15px 0;
+}
+
+/* البلالين */
+
+.balloon{
+ position:fixed;
+ bottom:-150px;
+ font-size:65px;
+ z-index:0;
+ pointer-events:none;
+ animation:balloonUp 9s linear forwards;
+}
+
+@keyframes balloonUp{
+ 0%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-50vh) rotate(8deg)}
+ 100%{transform:translateY(-120vh) rotate(-8deg)}
+}
+
+.balloon-message{
+ position:fixed;
+ bottom:-220px;
+ width:170px;
+ z-index:0;
+ pointer-events:none;
+ animation:messageUp 10s linear forwards;
+}
+
+@keyframes messageUp{
+ 0%{transform:translateY(0)}
+ 100%{transform:translateY(-120vh)}
+}
+
+.balloon-message .bubble{
+ background:#ffb6d5;
+ color:#60103b;
+ border-radius:25px;
+ padding:12px;
+ font-weight:bold;
+ font-size:17px;
+ box-shadow:0 0 20px #ffb6d5;
+}
+
+.balloon-message .emoji{
+ font-size:55px;
+}
+
+/* اختيارات الكويز */
+
+.quiz-option{
+ display:block;
+ width:100%;
+ margin:12px auto;
+ padding:16px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#ffe0ef,#ffb6d5);
+ color:#60103b;
+ font-weight:bold;
+ font-size:18px;
+}
+
+.wrong-face{
+ font-size:90px;
+ margin:15px;
+}
+
 </style>
 </head>
 
@@ -141,203 +269,697 @@ button:active{transform:scale(.95)}
 
 <div class="container">
 
-<!-- البداية وتشغيل الأغنية -->
+<!-- البداية -->
+
 <section class="screen active" id="start">
+
  <div class="cake">🎂🕯️</div>
+
  <h1>كل سنة وانتي طيبة يا بشتاسيو 💗</h1>
+
  <p>مستعدة للمفاجأة يا بشتاسيو؟ 😁🥹</p>
- <p class="song-note">اضغطي على الزرار عشان تشوفي اول حاجه وتبدأ المفاجأة 🎶</p>
+
+ <p class="song-note">
+ اضغطي على الزرار عشان تشغلي الأغنية وتبدأ المفاجأة 🎶
+ </p>
+
  <button class="start-btn" onclick="startGift()">
-  🎵 يلا دوسى هنا مش تقرفينا وابدئي المفاجأة 🎁
+ 🎵 شغّلي الأغنية وابدئي المفاجأة 🎁
  </button>
+
  <p id="audioError" class="song-note"></p>
+
+</section>
+
+<!-- شاشة عيد الميلاد والعداد -->
+
+<section class="screen" id="birthday">
+
+ <div style="font-size:65px">🎉🎂🎉</div>
+
+ <h1 class="birthday-title">
+ HAPPY BIRTHDAY YASMIN 🥳
+ </h1>
+
+ <p>
+ جهزتلك مفاجأة صغيرة لحد ما الساعة تدق 12 🥹💗
+ </p>
+
+ <div id="countdownArea">
+
+  <div class="countdown">
+
+   <div class="time-box">
+    <span id="days">00</span>
+    <small>أيام</small>
+   </div>
+
+   <div class="time-box">
+    <span id="hours">00</span>
+    <small>ساعات</small>
+   </div>
+
+   <div class="time-box">
+    <span id="minutes">00</span>
+    <small>دقائق</small>
+   </div>
+
+   <div class="time-box">
+    <span id="seconds">00</span>
+    <small>ثواني</small>
+   </div>
+
+  </div>
+
+  <div class="birthday-message">
+   <p>⏳ باقي على عيد ميلادك الجميل...</p>
+  </div>
+
+ </div>
+
+ <div id="birthdayCelebration" style="display:none">
+
+  <div style="font-size:65px">🎈🎉🎂🎉🎈</div>
+
+  <h2 style="color:#ffe0ef">
+   أجمل ياسمين على الكوكب 💗
+  </h2>
+
+  <p>
+   النهارده يومك يا أجمل ياسمين 🥳
+  </p>
+
+  <p>
+   كل سنة وانتي منورة الدنيا كلها 💗
+  </p>
+
+ </div>
+
+ <button onclick="go('q1')">
+ يلا نبدأ الكويز 😂💗
+ </button>
+
 </section>
 
 <!-- السؤال الأول -->
+
 <section class="screen" id="q1">
- <h2>أنا بالنسبالك إيه يا بشتاسيو 😁🌝</h2>
- <input id="a1" placeholder="جاوبي بصراحة 👀">
- <button onclick="answer('a1','q2')">كملي يا بشتاسيو 🎁</button>
+
+ <h2>قوليلي كلمة حلوة 😁💗</h2>
+
+ <button class="quiz-option" onclick="quizAnswer(1,1)">
+ أجمل أخ وأحسن وأقرب حد ليا 💗
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(1,2)">
+ ولا حاجة 😂
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(1,3)">
+ عادي 😏
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(1,4)">
+ رائع ابن خالي 😂
+ </button>
+
+</section>
+
+<!-- رد السؤال الأول -->
+
+<section class="screen" id="feedback1">
+
+ <div class="wrong-face">🥲😏</div>
+
+ <h2>اصبري عليا أنا هعلمك الأدب 😂</h2>
+
+ <button onclick="go('q2')">
+ كملي يا معلم 😂
+ </button>
+
 </section>
 
 <!-- السؤال الثاني -->
+
 <section class="screen" id="q2">
- <h2>جاهزة يا معلم؟ 😂</h2>
- <input id="a2" placeholder="ردك هنا 🙈">
- <button onclick="answer('a2','q3')">يلا بينا 💗</button>
+
+ <h2>بتحبيني قد إيه؟ 🌝😂</h2>
+
+ <button class="quiz-option" onclick="quizAnswer(2,1)">
+ ١٠٥٪ 💗
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(2,2)">
+ ١٠٠٪
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(2,3)">
+ ٨٩٪
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(2,4)">
+ صفر 😂
+ </button>
+
+</section>
+
+<!-- رد السؤال الثاني -->
+
+<section class="screen" id="feedback2">
+
+ <div class="wrong-face">🥲😏</div>
+
+ <h2>تصدقي أنا غلطان 😂</h2>
+
+ <button onclick="go('q3')">
+ كملي بقى 😏
+ </button>
+
 </section>
 
 <!-- السؤال الثالث -->
+
 <section class="screen" id="q3">
- <h2> قوليلي كلمة حلوة من قلبك انا شايفك علفكرا 😄</h2>
- <input id="a3" placeholder="قوليلنا حاجة حلوة 🥹">
- <button onclick="thirdAnswer()">خلصتي؟ دوسي هنا 😂</button>
+
+ <h2>أنا بالنسبالك إيه؟ 😂💗</h2>
+
+ <button class="quiz-option" onclick="quizAnswer(3,1)">
+ أخويا وصاحبي وابن خالي 💗
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(3,2)">
+ ابن خالي 😂
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(3,3)">
+ أخويا 😁
+ </button>
+
+ <button class="quiz-option" onclick="quizAnswer(3,4)">
+ ابن خالي بس 🌝
+ </button>
+
 </section>
 
-<!-- الرد الغلس -->
-<section class="screen" id="tease">
- <h2>بس كده يا بشتاسيو؟ 😂🌝</h2>
- <p>أنا كنت مستني كلام أحلى من كده يا معلم بس مشكله كملى علشان تشوفى المفاجأة 😘😂💗</p>
- <p>طيب خلاص، تعالى شوفي المفاجأة 🥹🎁</p>
- <button onclick="go('heartScreen')">دوسى هنا ياسطا 💗</button>
+<!-- رد السؤال الثالث -->
+
+<section class="screen" id="feedback3">
+
+ <div class="wrong-face">🥲😏</div>
+
+ <h2>وحياة أمك 😂</h2>
+
+ <p>كنت مستني إجابة أحلى من كده 😏</p>
+
+ <button onclick="go('heartScreen')">
+ خلاص تعالى شوفي المفاجأة 🥹
+ </button>
+
 </section>
 
 <!-- القلب -->
+
 <section class="screen" id="heartScreen">
+
  <div class="heart">💗</div>
- <h1>مفاجأة صغيرة ليكي ياأجمل وارق وأعظم ياسمين 🥹💗</h1>
- <p>دول كام رسالة كده علشانك وعلشان تعرفى ان كل ده مقلب يابشتاسيو مقلب رخم الصراحه 😂😂 بس عادى انا حر انا الراجل😁😋 🎁</p>
- <button onclick="go('msg1')">يلا بينا علشان تفتحى أول رسالة 💌</button>
+
+ <h1>مفاجأة صغيرة ليكي 🥹💗</h1>
+
+ <p>في كام رسالة كده مستنياكي 🎁</p>
+
+ <button onclick="go('msg1')">
+ افتحي أول رسالة 💌
+ </button>
+
 </section>
 
 <!-- الرسالة الأولى -->
+
 <section class="screen" id="msg1">
+
  <div class="card">
-  <h2>💌 دوسي هنا يا بشتاسيو 😁</h2>
-  <p>
- مش مجهز كلام اقوله كتير بس حاولت اعمل حاجه بسيطه تكون كريتيف بدل رسالة كل سنه وانتى طيبه العاديه وفداكى الوقت والمجهود وقولتلك كتير احسني الظن يابشتاسيو بس مهنش عليا تنامى زعلانه مني أتمنى يومك يكون مليان فرحة وسعادة،
-   النهارده يومك يا أميرة، انتي أميرة اليوم ده
-   واليوم ده أحلو علشانك.
-   يارب تفضلي منورالنا حياتنا وتناكفي فيا براحتك،
-   كل سنة وانتي إلى الله أقرب يا بشتاسيوم! 💗
+
+  <h2 class="typing" data-type>
+  💌 دوسي هنا يا بشتاسيو 😁
+  </h2>
+
+  <p class="typing" data-type>
+  أتمنى يومك يكون مليان فرحة وسعادة،
+  النهارده يومك يا أميرة، انتي أميرة اليوم ده
+  واليوم ده أحلو علشانك.
+  يارب تفضلي منورالنا حياتنا وتناكفي فيا براحتك،
+  كل سنة وانتي إلى الله أقرب يا بشتاسيو! 💗
   </p>
+
  </div>
+
  <button onclick="go('msg2')">
-  دوسى يلا اللى بعده ده كله بتقرى يابت يلا علشان تقري اللي بعدها يا بشتاسيو 💌
+ اضغطي علشان تقري اللي بعدها يا بشتاسيو 💌
  </button>
+
 </section>
 
 <!-- الرسالة الثانية -->
+
 <section class="screen" id="msg2">
+
  <div class="card">
-  <h2>🎁 رسالة تانية</h2>
-  <p>
-   كل سنة وانتي بخير،
-   وكل سنة وانتي أطيب وأجمل قلب في الدنيا،
-   وتفضلي منورة الدنيا،
-   وتفضل أيامك جميلة! ✨انا بقالى يومين بعمل فيها يارب يطمر وحياة امك المفروض مافيهاش زعل شهر دى اول واحده يتعمللها فكره كريتيف كدا وبعدين انا أقدر استغنى عنك أو اقفل ياعبيطه كل سنه وانتى منوره حياتنا يارب تفضلي علطول منورة الدنيا كدا بيا او من غيرى وتكونى احلى الحلوين ياتربيتى 😘😉🥺🥹🌝
+
+  <h2 class="typing" data-type>
+  🎁 رسالة تانية
+  </h2>
+
+  <p class="typing" data-type>
+  كل سنة وانتي بخير،
+  وكل سنة وانتي أطيب وأجمل قلب في الدنيا،
+  وتفضلي منورة الدنيا،
+  وتفضل أيامك جميلة! ✨
+
+  أنا بقالى يومين بعمل فيها يارب يطمر
+  وحياة امك المفروض مافيهاش زعل شهر
+  دى اول واحده يتعمللها فكره كريتيف كدا
+  وبعدين انا أقدر استغنى عنك أو اقفل ياعبيطه
+  كل سنه وانتى منوره حياتنا 🥹🌝
   </p>
+
  </div>
+
  <button onclick="go('msg3')">
-  اضغطي علشان تقري اللي بعدها يا بشتاسيو 💌
+ اضغطي علشان تقري اللي بعدها يا بشتاسيو 💌
  </button>
+
 </section>
 
 <!-- الرسالة الثالثة -->
+
 <section class="screen" id="msg3">
+
  <div class="card">
-  <h2>🌷 رسالة أخيرة</h2>
-  <p>
-   أتمنى كل أمنياتك الجميلة تتحقق
-   وتفضلي في سعادة وهنا طول العمر،
-   ولو افترقنا تفتكريني بالخير،
-   شكراً يا بشتاسيو! 🎂
+
+  <h2 class="typing" data-type>
+  🌷 رسالة أخيرة
+  </h2>
+
+  <p class="typing" data-type>
+  أتمنى كل أمنياتك الجميلة تتحقق
+  وتفضلي في سعادة وهنا طول العمر،
+  ولو افترقنا تفتكريني بالخير،
+  شكراً يا بشتاسيو! 🎂
   </p>
+
  </div>
+
  <button onclick="go('final')">
-  آخر حاجة يا بشتاسيو 🎁
+ آخر حاجة يا بشتاسيو 🎁
  </button>
+
 </section>
 
 <!-- السؤال الأخير -->
+
 <section class="screen" id="final">
+
  <h1>عجبتك المفاجأة؟ 🥹💗</h1>
- <button onclick="happy()">موت الموت هوا انتى تقدرى تقولى غير كدا وحياة امك😁😁  💖</button>
- <button onclick="sad()">وحشة طب ابقى اختاريها هاجى اخطفك 🤪😋😒</button>
+
+ <button onclick="happy()">
+ جميلة جدًا 💖
+ </button>
+
+ <button onclick="sad()">
+ وحشة 😒
+ </button>
+
 </section>
 
 <!-- النهاية السعيدة -->
+
 <section class="screen" id="happy">
+
  <div class="heart">💖</div>
- <h1>يااااه الحمد لله 😂💗</h1>
- <p>المهم إنها عجبتك يا بشتاسيو لازم تعجبك اصلا انا اللى عاملها 😁😅🥹🎂</p>
+
+ <h1 class="typing" data-type>
+ يااااه الحمد لله 😂💗
+ </h1>
+
+ <p class="typing" data-type>
+ المهم إنها عجبتك يا بشتاسيو 🥹🎂
+ </p>
+
+ <p id="happyExtra" class="typing"></p>
+
 </section>
 
 <!-- النهاية الغلسة -->
+
 <section class="screen" id="sad">
- <h1>وحياة امك طب أنا مقموص وزعلان ومخاصمك يلا بقى😔😂</h1>
+
+ <h1>طب أنا مقموص 😔😂</h1>
+
  <div class="heart">💔</div>
+
+ <p class="typing" data-type>
+ بعد كل التعب ده وحشة؟! 😂
+ </p>
+
+ <button onclick="returnToFinal()">
+ طب خلاص هراضيك 😂💗
+ </button>
+
 </section>
 
 </div>
 
-<!-- ملف الأغنية -->
+<!-- الأغنية -->
+
 <audio id="song" src="./birthday.mp3" preload="auto" loop></audio>
 
 <script>
-const song = document.getElementById('song');
+
+/* =========================
+   متغيرات عامة
+========================= */
+
+const song=document.getElementById('song');
+
+let typingTimers=[];
+let choseSadBefore=false;
+let balloonsStarted=false;
+
+/* =========================
+   العد التنازلي
+   1 ديسمبر 2026 الساعة 12
+   منتصف الليل بتوقيت مصر
+========================= */
+
+// 00:00 يوم 1 ديسمبر بتوقيت القاهرة
+const birthdayDate=Date.parse('2026-11-30T22:00:00Z');
+
+function updateCountdown(){
+
+ const now=Date.now();
+ const difference=birthdayDate-now;
+
+ // لو عيد الميلاد بدأ بالفعل
+ if(difference<=0){
+
+  document.getElementById('countdownArea').style.display='none';
+
+  document.getElementById('birthdayCelebration').style.display='block';
+
+  // تشغيل احتفال البلالين مرة واحدة
+  if(!balloonsStarted){
+
+   balloonsStarted=true;
+   makeBalloons(25);
+
+  }
+
+  return;
+
+ }
+
+ // حساب الأيام والساعات والدقائق والثواني
+ const days=Math.floor(difference/86400000);
+
+ const hours=Math.floor(
+  (difference%86400000)/3600000
+ );
+
+ const minutes=Math.floor(
+  (difference%3600000)/60000
+ );
+
+ const seconds=Math.floor(
+  (difference%60000)/1000
+ );
+
+ document.getElementById('days').textContent=
+ String(days).padStart(2,'0');
+
+ document.getElementById('hours').textContent=
+ String(hours).padStart(2,'0');
+
+ document.getElementById('minutes').textContent=
+ String(minutes).padStart(2,'0');
+
+ document.getElementById('seconds').textContent=
+ String(seconds).padStart(2,'0');
+
+}
+
+// تحديث فوري
+updateCountdown();
+
+// تحديث كل ثانية
+setInterval(updateCountdown,1000);
+
+
+/* =========================
+   إيقاف الكتابة
+========================= */
+
+function stopTyping(){
+
+ typingTimers.forEach(timer=>{
+  clearInterval(timer);
+ });
+
+ typingTimers=[];
+
+ document.querySelectorAll('.typing').forEach(el=>{
+  el.classList.remove('typing-cursor');
+ });
+
+}
+
+
+/* =========================
+   تأثير الكتابة حرف حرف
+========================= */
+
+function typeText(el){
+
+ if(!el)return;
+
+ if(!el.dataset.fullText){
+  el.dataset.fullText=el.textContent.trim();
+ }
+
+ const characters=Array.from(el.dataset.fullText);
+
+ el.textContent='';
+ el.classList.add('typing-cursor');
+
+ let index=0;
+
+ const timer=setInterval(function(){
+
+  if(index>=characters.length){
+
+   clearInterval(timer);
+
+   el.classList.remove('typing-cursor');
+
+   typingTimers=typingTimers.filter(t=>t!==timer);
+
+   return;
+
+  }
+
+  el.textContent+=characters[index];
+  index++;
+
+ },35);
+
+ typingTimers.push(timer);
+
+}
+
+
+/* =========================
+   الانتقال بين الشاشات
+========================= */
 
 function go(id){
- document.querySelectorAll('.screen').forEach(function(screen){
+
+ stopTyping();
+
+ document.querySelectorAll('.screen').forEach(screen=>{
   screen.classList.remove('active');
  });
 
- document.getElementById(id).classList.add('active');
+ const target=document.getElementById(id);
+
+ if(!target)return;
+
+ target.classList.add('active');
+
+ // الكتابة على الشاشات المحددة
+ target.querySelectorAll('[data-type]').forEach(el=>{
+  typeText(el);
+ });
+
+ // الرسالة الإضافية
+ const extra=document.getElementById('happyExtra');
+
+ if(id==='happy' && choseSadBefore){
+
+  extra.textContent=
+  'كده رضيت عنك يا بشتاسيو 😂💗 كنت عارف إن قلبك طيب! 🥹';
+
+  extra.dataset.fullText=extra.textContent;
+
+  typeText(extra);
+
+ }else if(id==='happy'){
+
+  extra.textContent='';
+  delete extra.dataset.fullText;
+
+ }
+
  window.scrollTo(0,0);
+
 }
 
-// زر تشغيل الأغنية وبداية المفاجأة
+
+/* =========================
+   تشغيل الأغنية
+========================= */
+
 async function startGift(){
- const errorMessage = document.getElementById('audioError');
+
+ const errorMessage=document.getElementById('audioError');
 
  try{
-  song.volume = 1;
+
+  song.volume=1;
+
   await song.play();
-  errorMessage.textContent = '';
-  go('q1');
+
+  errorMessage.textContent='';
+
+  // الانتقال لشاشة عيد الميلاد بعد نجاح الأغنية
+  go('birthday');
+
+  // فحص العداد فور ظهور الشاشة
+  updateCountdown();
+
  }catch(error){
-  errorMessage.textContent =
-   'الأغنية مش قادرة تشتغل. اتأكدي إن ملف birthday.mp3 موجود جنب index.html 🎵';
+
+  errorMessage.textContent=
+  'الأغنية مش قادرة تشتغل. اتأكدي إن ملف birthday.mp3 موجود جنب index.html 🎵';
+
  }
+
 }
 
-// التحقق من الإجابة والانتقال للسؤال التالي
-function answer(inputId,nextId){
- const input = document.getElementById(inputId);
 
- if(!input.value.trim()){
-  alert('جاوبي الأول يا بشتاسيو 😂💗');
-  input.focus();
+/* =========================
+   الكويز
+========================= */
+
+function quizAnswer(question,choice){
+
+ // السؤال الأول
+ if(question===1){
+
+  if(choice===1){
+
+   go('q2');
+
+  }else{
+
+   go('feedback1');
+
+  }
+
   return;
+
  }
 
- go(nextId);
-}
+ // السؤال الثاني
+ if(question===2){
 
-// إجابة السؤال الثالث
-function thirdAnswer(){
- const input = document.getElementById('a3');
+  if(choice===1){
 
- if(!input.value.trim()){
-  alert('قولي كلمة حلوة الأول 😂💗');
-  input.focus();
+   go('q3');
+
+  }else{
+
+   go('feedback2');
+
+  }
+
   return;
+
  }
 
- go('tease');
+ // السؤال الثالث
+ if(question===3){
+
+  if(choice===1){
+
+   go('heartScreen');
+
+  }else{
+
+   go('feedback3');
+
+  }
+
+ }
+
 }
 
-// الاختيار الأخير
+
+/* =========================
+   النهاية
+========================= */
+
 function happy(){
+
  go('happy');
+
  makeHearts(35);
+
 }
 
 function sad(){
+
+ choseSadBefore=true;
+
  go('sad');
+
 }
 
-// القلوب المتحركة
+function returnToFinal(){
+
+ go('final');
+
+}
+
+
+/* =========================
+   القلوب المتحركة
+========================= */
+
 function makeHearts(count){
+
  for(let i=0;i<count;i++){
+
   setTimeout(function(){
-   const h = document.createElement('div');
-   h.className = 'float-heart';
-   h.textContent = ['💗','💕','💖','❤️','💘'][
-    Math.floor(Math.random()*5)
-   ];
-   h.style.left = Math.random()*100+'vw';
-   h.style.fontSize = (20+Math.random()*30)+'px';
+
+   const h=document.createElement('div');
+
+   h.className='float-heart';
+
+   h.textContent=
+   ['💗','💕','💖','❤️','💘'][Math.floor(Math.random()*5)];
+
+   h.style.left=Math.random()*100+'vw';
+
+   h.style.fontSize=(20+Math.random()*30)+'px';
 
    document.body.appendChild(h);
 
@@ -346,18 +968,97 @@ function makeHearts(count){
    },5000);
 
   },i*130);
+
  }
+
 }
 
-// مؤثرات خفيفة في الخلفية
+
+/* =========================
+   البلالين عند بداية عيد الميلاد
+========================= */
+
+function makeBalloons(count){
+
+ // البلالين العادية
+ for(let i=0;i<count;i++){
+
+  setTimeout(function(){
+
+   const balloon=document.createElement('div');
+
+   balloon.className='balloon';
+
+   balloon.textContent=
+   ['🎈','🎈','🎈','🩷'][Math.floor(Math.random()*4)];
+
+   balloon.style.left=Math.random()*100+'vw';
+
+   document.body.appendChild(balloon);
+
+   setTimeout(function(){
+    balloon.remove();
+   },9000);
+
+  },i*250);
+
+ }
+
+ // بلالين مكتوب عليها
+ for(let i=0;i<12;i++){
+
+  setTimeout(function(){
+
+   const wrapper=document.createElement('div');
+
+   wrapper.className='balloon-message';
+
+   wrapper.style.left=Math.random()*100+'vw';
+
+   const bubble=document.createElement('div');
+
+   bubble.className='bubble';
+
+   bubble.textContent='أجمل ياسمين على الكوكب 💗';
+
+   const emoji=document.createElement('div');
+
+   emoji.className='emoji';
+
+   emoji.textContent='🎈';
+
+   wrapper.appendChild(bubble);
+   wrapper.appendChild(emoji);
+
+   document.body.appendChild(wrapper);
+
+   setTimeout(function(){
+    wrapper.remove();
+   },10000);
+
+  },i*700);
+
+ }
+
+}
+
+
+/* =========================
+   قلوب الخلفية
+========================= */
+
 setInterval(function(){
- const h = document.createElement('div');
- h.className = 'float-heart';
- h.textContent = ['💗','💕','✨'][
-  Math.floor(Math.random()*3)
- ];
- h.style.left = Math.random()*100+'vw';
- h.style.fontSize = '20px';
+
+ const h=document.createElement('div');
+
+ h.className='float-heart';
+
+ h.textContent=
+ ['💗','💕','✨'][Math.floor(Math.random()*3)];
+
+ h.style.left=Math.random()*100+'vw';
+
+ h.style.fontSize='20px';
 
  document.body.appendChild(h);
 
@@ -366,6 +1067,7 @@ setInterval(function(){
  },5000);
 
 },1200);
+
 </script>
 
 </body>
